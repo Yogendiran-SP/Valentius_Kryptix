@@ -9,7 +9,7 @@
 
 | Task ID | Project                                      | Branch                                                                                          | Status      |
 | ------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------- |
-| AI-1    | LLM API Integration — Context-Aware Chatbot | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-1_llm_api_integration) | In Progress |
+| AI-1    | LLM API Integration — Context-Aware Chatbot | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-1_llm_api_integration) | Completed |
 | AI-3    | RAG System — Sonoravell Studio Documentation Assistant | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-3_rag_system/ai3-rag-system) | Completed |
 
 *Additional assignments will be added as they are unlocked.*

@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/Yogendiran-SP/sonoravell-studio",
+  "commit": "2a8007ac9d04b44a8a544b33d4c6fda3dc2aa80a",
+  "files": [
+    "README.md",
+    "docs/ALPHA_ACCEPTANCE_REPORT.md",
+    "docs/ALPHA_BUG_REPORT.md",
+    "docs/ALPHA_CANDIDATE.md",
+    "docs/ALPHA_HARDWARE_REPORT.md",
+    "docs/ALPHA_RELEASE_CHECKLIST.md",
+    "docs/ALPHA_RELEASE_NOTES.md",
+    "docs/ALPHA_STABILIZATION_AUDIT.md",
+    "docs/AUDIO_BACKEND_DECISION.md",
+    "docs/AUDIO_ENGINE_EVOLUTION.md",
+    "docs/CURRENT_BASELINE.md",
+    "docs/ENGINEERING_POLICY.md",
+    "docs/HARDWARE_QUALIFICATION.md",
+    "docs/HARDWARE_QUALIFICATION_REPORT.md",
+    "docs/OFFLINE_ALPHA_INTEGRATION.md",
+    "docs/OFFLINE_DESKTOP_ALPHA.md",
+    "docs/RECORDING_RECOVERY.md",
+    "docs/WASAPI_CAPTURE.md",
+    "docs/WASAPI_CLOCKS.md",
+    "docs/WASAPI_COORDINATION.md",
+    "docs/WASAPI_DUPLEX.md",
+    "docs/WASAPI_PREVIEW.md"
+  ],
+  "words": 15912,
+  "estimated_pages_at_500_words": 31.8
+}

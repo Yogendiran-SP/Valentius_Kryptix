@@ -10,13 +10,15 @@
 | Task ID | Project                                      | Branch                                                                                          | Status      |
 | ------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------- |
 | AI-1    | LLM API Integration — Context-Aware Chatbot | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-1_llm_api_integration) | In Progress |
+| AI-3    | RAG System — Sonoravell Studio Documentation Assistant | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-3_rag_system/ai3-rag-system) | Completed |
 
 *Additional assignments will be added as they are unlocked.*
 
 ## Repository Organization
 
 - `main` — Portfolio navigation and shared documentation.
-- `ai-1-llm-api-integration` — LLM-powered chatbot with multi-turn context management.
+- `ai-1_llm_api_integration` — LLM-powered chatbot with multi-turn context management.
+- `ai-3_rag_system` — Document-grounded RAG system using Sonoravell Studio engineering documentation.
 - Future branches — Independent implementations for subsequent internship tasks.
 
 ## Development Standards

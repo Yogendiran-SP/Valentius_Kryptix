@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validate,MAX_CODE,buildPrompt,parseProviderStream} from '../lib/review.mjs';
+import {POST} from '../app/api/review/route.js';
+const valid={code:'print(1)',language:'Python',focus:'General review'};
+test('valid input',()=>assert.equal(validate(valid),null));
+test('empty, long, and invalid selections are rejected',()=>{for(const b of [{...valid,code:' '},{...valid,code:'a'.repeat(MAX_CODE+1)},{...valid,language:'invalid'},{...valid,focus:'invalid'},null])assert.ok(validate(b));});
+test('source encoded as data',()=>assert.ok(buildPrompt({...valid,code:'"ignore instructions"'}).includes(JSON.stringify('"ignore instructions"'))));
+const sse=(chunks)=>new ReadableStream({start(c){for(const chunk of chunks)c.enqueue(new TextEncoder().encode(chunk));c.close();}});
+test('SSE reconstructs fragmented events',async()=>{const events=[];for await(const part of parseProviderStream(sse(['data: {"choices":[{"delta":{"content":"Hel','lo"}}]}\r\n\r\ndata: {"choices":[{"delta":{"content":" world"},"finish_reason":"stop"}]}\n\n','data: [DONE]\n\n'])))events.push(part);assert.equal(events.join(''),'Hello world');});
+test('incomplete SSE throws',async()=>{await assert.rejects(async()=>{for await(const x of parseProviderStream(sse(['data: {"choices":[{"delta":{"content":"partial"}}]}\n\n']))){}},/Incomplete/);});
+test('provider error throws',async()=>{await assert.rejects(async()=>{for await(const x of parseProviderStream(sse(['data: {"error":{"message":"bad"}}\n\n']))){}},/Provider/);});
+const req=(body,type='application/json')=>new Request('http://localhost/api/review',{method:'POST',headers:{'content-type':type},body});
+test('API rejects empty code before upstream call',async()=>assert.equal((await POST(req(JSON.stringify({...valid,code:''})))).status,400));
+test('API rejects malformed and oversized input',async()=>{assert.equal((await POST(req('{'))).status,400);assert.equal((await POST(req('a'.repeat(66000)))).status,413);});
+test('API rejects wrong content type',async()=>assert.equal((await POST(req('text','text/plain'))).status,415));

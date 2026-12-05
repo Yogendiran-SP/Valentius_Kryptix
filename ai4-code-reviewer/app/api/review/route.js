@@ -1,3 +1,4 @@
+import { getVercelOidcToken } from '@vercel/oidc';
 import {MAX_BODY,validate,SYSTEM_PROMPT,buildPrompt,parseProviderStream} from '../../../lib/review.mjs';
 export const runtime='nodejs';
 export const maxDuration=60;
@@ -27,7 +28,11 @@ export async function POST(request){
  const ip=request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()||'local';
  if(!allow(ip))return json('Too many reviews. Please try again in one minute.',429);
  const alternate=Boolean(process.env.LLM_BASE_URL);
- const key=alternate?process.env.LLM_API_KEY:(process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN);
+ let key=alternate?process.env.LLM_API_KEY:process.env.AI_GATEWAY_API_KEY;
+ if(!alternate&&!key){
+  // Use the provider SDK's short-lived, server-side invocation token.
+  try{key=await getVercelOidcToken();}catch{/* Local development may have no OIDC context. */}
+ }
  const base=alternate?process.env.LLM_BASE_URL:'https://ai-gateway.vercel.sh/v1';
  const model=process.env.LLM_MODEL?.trim()||(!alternate?'openai/gpt-4.1-mini':null);
  if(!key||!model)return json('The AI service is not configured. Contact the app administrator.',503);

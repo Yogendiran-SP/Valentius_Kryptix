@@ -29,14 +29,24 @@ export async function POST(request){
  const alternate=Boolean(process.env.LLM_BASE_URL);
  const key=alternate?process.env.LLM_API_KEY:(process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN);
  const base=alternate?process.env.LLM_BASE_URL:'https://ai-gateway.vercel.sh/v1';
- const model=process.env.LLM_MODEL||'openai/gpt-4.1-mini';
- if(!key)return json('The AI service is not configured. Contact the app administrator.',503);
+ const model=process.env.LLM_MODEL?.trim()||(!alternate?'openai/gpt-4.1-mini':null);
+ if(!key||!model)return json('The AI service is not configured. Contact the app administrator.',503);
+ let endpoint;
+ try{
+  endpoint=new URL(base);
+  const local=['localhost','127.0.0.1','[::1]'].includes(endpoint.hostname);
+  if((endpoint.protocol!=='https:'&&!(local&&endpoint.protocol==='http:'))||endpoint.username||endpoint.password||endpoint.search||endpoint.hash)throw new Error('invalid');
+  endpoint.pathname=endpoint.pathname.replace(/\/+$/,'')+'/chat/completions';
+ }catch{return json('The AI service is not configured. Contact the app administrator.',503);}
  const timeout=AbortSignal.timeout(50000);
  const signal=AbortSignal.any([request.signal,timeout]);
  let upstream;
  try{
-  upstream=await fetch(base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:SYSTEM_PROMPT},{role:'user',content:buildPrompt(body)}],stream:true,max_tokens:1800,temperature:0.2}),signal,cache:'no-store'});
- }catch{return json('Could not reach the AI service. Please retry.',502);}
+  upstream=await fetch(endpoint.toString(),{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:SYSTEM_PROMPT},{role:'user',content:buildPrompt(body)}],stream:true,max_tokens:1800,temperature:0.2}),signal,cache:'no-store',redirect:'error'});
+ }catch{
+  if(timeout.aborted)return json('The AI service timed out. Please retry.',504);
+  return json('Could not reach the AI service. Please retry.',502);
+ }
  if(!upstream.ok||!upstream.body){
   console.warn('Review provider status',upstream.status);
   return json(upstream.status===429?'AI service rate limit reached. Try again later.':'AI service unavailable or not authorized. Please try later.',upstream.status===429?429:502);

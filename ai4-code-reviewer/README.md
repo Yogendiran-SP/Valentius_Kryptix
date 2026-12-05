@@ -14,18 +14,30 @@ A purpose-built Next.js web app for reviewing code with a large language model. 
 React UI -> POST /api/review -> validation -> OpenAI-compatible LLM endpoint -> SSE parser -> NDJSON streaming -> React Markdown report.
 
 ## Setup
-Requires Node.js 20.9 or newer.
-1. Run npm install.
-2. Copy .env.example to .env.local and configure AI_GATEWAY_API_KEY, or pull Vercel environment variables.
-3. Run npm run dev and open http://localhost:3000.
-4. Run npm test and npm run build.
+From a fresh clone, run these commands in PowerShell:
 
-The default provider is Vercel AI Gateway with openai/gpt-4.1-mini. Deployed Vercel functions may use automatic OIDC authentication. If Gateway is unavailable, set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL together to a supported OpenAI-compatible provider. Do not prefix credentials with NEXT_PUBLIC_.
+```powershell
+git switch ai-4_ai_web_app
+Set-Location ai4-code-reviewer
+node --version
+npm ci
+Copy-Item .env.example .env.local
+npm test
+npm run dev
+```
+
+Use Node.js 20.9 or newer. Edit `.env.local` privately before starting a real review, then open http://localhost:3000. Use either:
+
+- **Vercel AI Gateway:** locally set `AI_GATEWAY_API_KEY`. On Vercel the project may use automatic OIDC if the workspace has working Gateway access and quota.
+- **Gemini directly:** set `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=gemini-2.5-flash-lite` (or a currently available model in your account), and `LLM_API_KEY` to your Gemini API key. Set all three together.
+
+Do not commit `.env.local`, put keys in `NEXT_PUBLIC_*`, or include real credentials in source snippets. `npm test` uses a synthetic upstream for success and quota tests; no provider credentials are needed to run it. Run `npm run build`, then `npm start` to test the production build locally.
 
 ## Deployment
 Import this GitHub repository into Vercel, select ai-4_ai_web_app as the production branch, and set root directory to ai4-code-reviewer. Next.js framework preset. Configure provider authentication if needed, deploy, and open the public production URL. Ensure reviewers can access the site without authentication.
 
 ## Verification checklist
+The production deployment and a real provider request must be verified separately from the local test fixture.
 - Load sample, request review, observe incremental output and completion.
 - Clear, submit empty input; expect visible validation.
 - POST malformed JSON or oversized code; expect 400 or 413.

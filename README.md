@@ -1,45 +1,8 @@
+# AI-4 — CodeLens
 
-# Valentius Kryptix — AI Internship Portfolio
+A Next.js tool for reviewing a pasted code snippet without executing it. It streams the report from a server-side LLM provider.
 
-**Role:** Artificial Intelligence Intern
-**Duration:** 3 Months
-**Repository Purpose:** A centralized portfolio of internship assignments, with code-based tasks maintained in dedicated Git branches and documentation-based tasks linked directly.
+- [Application source, PowerShell setup, tests, and deployment](./ai4-code-reviewer/README.md)
+- [Internship portfolio](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/main)
 
-## Task Navigation
-
-| Task ID | Project                                      | Resource                                                                                          | Status      |
-| ------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------- |
-| AI-1    | LLM API Integration — Context-Aware Chatbot | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-1_llm_api_integration) | Completed |
-| AI-2    | Prompt Engineering — Structured Output Generation | [View Document](https://docs.google.com/document/d/1XUpi7KMCR6NS_ARv-myOfy0Blhj2ON2JShxuZiUYtP4/edit?usp=sharing) | Completed |
-| AI-3    | RAG System — Sonoravell Studio Documentation Assistant | [View Project](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-3_rag_system/ai3-rag-system) | Completed |
-
-*Additional assignments will be added as they are unlocked.*
-
-## Repository Organization
-
-- `main` — Portfolio navigation and shared documentation.
-- `ai-1_llm_api_integration` — LLM-powered chatbot with multi-turn context management.
-- `ai-3_rag_system` — Document-grounded RAG system using Sonoravell Studio engineering documentation.
-- AI-2 — [Prompt Engineering documentation](https://docs.google.com/document/d/1XUpi7KMCR6NS_ARv-myOfy0Blhj2ON2JShxuZiUYtP4/edit?usp=sharing).
-- Future branches — Independent implementations for subsequent internship tasks.
-
-## Development Standards
-
-Each project branch includes:
-
-- Application source code
-- Setup and execution instructions
-- Dependencies and environment variable examples
-- Testing and verification instructions
-- Project-specific documentation
-
-## Security
-
-All API keys and credentials are stored outside version control using environment variables.
-
-## Internship
-
-**Organization:** Valentius Kryptix
-**Program:** AI Internship
-
-This repository documents my implementations, technical decisions, and learning progress throughout the internship.
+For deployment, use `ai4-code-reviewer` as the project root.

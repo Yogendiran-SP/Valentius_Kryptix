@@ -1,18 +1,6 @@
-# Environment variables / secrets
+node_modules/
+lib/generated/
 .env
 .env.*
 !.env.example
-
-# Python virtual environments
-.venv/
-venv/
-
-# Python generated files
-__pycache__/
-*.py[cod]
-
-# IDE
-.vscode/
-
-# Local database
-*.db
+.vercel/

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask the Sonoravell Studio engineering documentation and inspect the sources behind each answer.">
+  <meta name="theme-color" content="#111923"><title>Sonoravell Docs Assistant</title>
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><strong><span class="mark" aria-hidden="true">▰</span> Sonoravell Docs</strong><span class="pill">AI-C1 · Reviewer demo</span></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="kicker">ENGINEERING KNOWLEDGE BASE</p>
+      <h1>Ask the Sonoravell docs.</h1>
+      <p>Explore what the desktop audio workstation could do at its alpha snapshot. Every supported answer comes with excerpts you can check yourself.</p>
+      <div class="stats"><span>22 source documents</span><span>BGE vector search</span><a href="https://github.com/Yogendiran-SP/sonoravell-studio/tree/2a8007ac9d04b44a8a544b33d4c6fda3dc2aa80a" target="_blank" rel="noopener noreferrer">Pinned snapshot ↗</a></div>
+    </section>
+    <section class="card" aria-labelledby="query-title">
+      <h2 id="query-title">Ask a question</h2>
+      <div class="samples" aria-label="Example questions">
+        <button type="button" data-question="Which native Session versions can Sonoravell Studio open, and what audio format does Export produce?">Session &amp; export formats</button>
+        <button type="button" data-question="How much does a Sonoravell Enterprise subscription cost per month?">Test an out-of-scope question</button>
+      </div>
+      <form id="ask">
+        <label for="question">Your question</label>
+        <textarea id="question" maxlength="480" minlength="3" placeholder="What does the documentation say about…?" required rows="3"></textarea>
+        <div class="actions">
+          <button class="primary" type="submit" value="answer">Get cited answer</button>
+          <button type="submit" value="search">Search documents only</button>
+        </div>
+      </form>
+      <p id="status" role="status" hidden></p>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <section class="card" id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title"></h2>
+      <p id="answer"></p>
+      <div id="sources"></div>
+      <div id="retrieved"></div>
+    </section>
+    <footer>Answers cover this fixed document set, not the latest Sonoravell release.</footer>
+  </main>
+</body>
+</html>

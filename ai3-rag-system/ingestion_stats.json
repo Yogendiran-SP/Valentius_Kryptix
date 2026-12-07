@@ -1,9 +1,0 @@
-{
-  "sources": 22,
-  "words": 15912,
-  "estimated_pages_at_500_words": 31.8,
-  "chunks": 80,
-  "chunk_size_tokens": 400,
-  "overlap_tokens": 60,
-  "embedding_model": "BAAI/bge-small-en-v1.5"
-}

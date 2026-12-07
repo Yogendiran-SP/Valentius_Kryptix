@@ -40,3 +40,10 @@ test('search API hits the index without a model credential',async()=>{
   const res=await POST(new Request('http://localhost',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question,mode:'search'})}));
   assert.equal(res.status,200);assert.equal((await res.json()).retrieved.length,5);
 });
+
+test('grouped citations retain only verified source IDs',()=>{
+  const data={supported:true,answer:'Exports WAV [1, 2].',evidence:[{id:1,quote:hit.excerpt}]};
+  const result=validateAnswer(data,[hit]);
+  assert.equal(result.answer,'Exports WAV [1].');
+  assert.deepEqual(result.sources.map(s=>s.id),[1]);
+});

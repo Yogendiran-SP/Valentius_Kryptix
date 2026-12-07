@@ -3,7 +3,7 @@
 A deployed knowledge-base assistant for the Valentius Kryptix AI internship. It uses the exact 22 Markdown documents from [AI-3](https://github.com/Yogendiran-SP/Valentius_Kryptix/tree/ai-3_rag_system/ai3-rag-system), pinned to the [Sonoravell alpha snapshot](https://github.com/Yogendiran-SP/sonoravell-studio/tree/2a8007ac9d04b44a8a544b33d4c6fda3dc2aa80a). It does not query the live repository or the general web.
 
 ## Verify retrieval
-1. Ask **Which native Session versions can Sonoravell Studio open, and what audio format does Export produce?** Expect versions 1–4 and 48 kHz, 16-bit stereo WAV. Follow the cited excerpt to the pinned README.
+1. Ask **According to the pinned Sonoravell README, what format does the Export command write?** Expect 48 kHz, 16-bit stereo WAV. Follow the cited excerpt to the pinned README.
 2. Ask **How much does a Sonoravell Enterprise subscription cost per month?** Expect the assistant to say it does not know from this snapshot.
 3. Choose **Search documents only** to inspect semantic retrieval separately from Gemini.
 

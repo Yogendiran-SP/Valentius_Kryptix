@@ -9,8 +9,8 @@ function detail(item, cited){
   const d=make('details'), s=make('summary','['+item.id+'] '+item.path+' · chunk '+item.chunk);
   const a=make('a','Open pinned document ↗'); a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
   d.append(s);
-  if(cited){d.open=true;for(const quote of (item.quotes||[item.quote]))d.append(make('blockquote',quote)); const full=make('details');full.append(make('summary','Read full source excerpt'),make('p',item.excerpt));d.append(full);}
-  else d.append(make('p',item.excerpt));
+  if(cited)d.open=true;
+  d.append(make('p',item.excerpt));
   d.append(a);return d;
 }
 function show(data,mode){

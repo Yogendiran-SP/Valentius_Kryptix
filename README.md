@@ -8,7 +8,7 @@ A deployed knowledge-base assistant for the Valentius Kryptix AI internship. It 
 3. Choose **Search documents only** to inspect semantic retrieval separately from Gemini.
 
 ## How it works
-- AI-1: the backend calls Gemini with a server-only API key. AI-2: a system prompt restricts answers to provided excerpts; a JSON schema requests citation IDs and verbatim evidence, which the backend checks against the retrieved text.
+- AI-1: the backend calls Gemini with a server-only API key. AI-2: a system prompt restricts answers to provided excerpts; a JSON schema requests citations, which the backend checks against the retrieved chunk IDs. The UI shows the original excerpts, not model-written quotes.
 - AI-3: the same corpus and BGE-small-en-v1.5 model family, with overlapping chunks (up to 400 tokens, target 60 overlap) and CLS-pooled, normalized ONNX embeddings. The hosting adaptation replaces the local Chroma service with a build-generated immutable vector index. At request time it embeds the question and ranks all vectors by cosine similarity, taking the top five.
 - AI-4: a responsive web UI with example questions, expanded sources, loading feedback, a search-only mode and visible errors. This is a separate app; CodeLens is unchanged.
 

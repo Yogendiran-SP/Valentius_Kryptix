@@ -1,0 +1,6 @@
+langchain>=1,<2
+langchain-google-genai>=3,<5
+langgraph>=1,<2
+ddgs>=9,<10
+python-dotenv>=1,<2
+pytest>=8,<10
